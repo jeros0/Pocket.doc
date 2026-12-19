@@ -4055,3 +4055,65 @@ O que este guia não pôde verificar, dito com clareza. Não verificado não é 
 Conferido com as interfaces do runtime disponíveis para este guia. Itens não verificados estão rotulados. — hyperjoule
 
 That was the final part. You now have the full document. Join all parts in order and follow it.
+
+---
+
+# Addendum — Limites práticos de edição em projetos monolíticos no Pocket
+
+**Data do registro:** 19/12/2026  
+**Caso observado:** RODENT LAB  
+**Classificação:** observação prática de um projeto específico; não generalizar automaticamente para todos os projetos Pocket.
+
+## Contexto
+
+O RODENT LAB está concentrado em um único arquivo, `gizmo.tsx`, com aproximadamente 33.500 linhas. O arquivo reúne renderização 3D, motores cognitivos, neurais, neuroquímicos, fisiológicos, sociais e comportamentais, habitats, objetos, equipamentos, experimentos, observatórios, interface, persistência, compatibilidade com saves antigos, autotestes, relatórios e ajustes acumulados.
+
+## Diagnóstico realizado
+
+Foram observadas falhas recorrentes ao solicitar alterações extensas ou que atravessavam vários subsistemas. O projeto continuava abrindo e renderizando normalmente; as falhas relatadas ocorriam durante a geração/aplicação de uma nova versão, antes do salvamento.
+
+Foi então executado um teste mínimo e reversível: acrescentar uma única linha de comentário ao cabeçalho de `gizmo.tsx`, sem alterar mecânicas, painéis, dados ou estado da simulação.
+
+**Resultado reportado pelo Pocket:** leitura, geração da alteração, aplicação e salvamento concluídos com sucesso. A confirmação de reabertura e preservação visual do simulador ficou a cargo do usuário.
+
+## Evidências e interpretação
+
+O teste demonstra que o canal de edição não está totalmente bloqueado. O padrão observado é compatível com um limite prático de processamento/edição para mudanças extensas em um arquivo monolítico e altamente acoplado.
+
+Isso não prova que o número de linhas, isoladamente, seja a única causa. O acoplamento entre sistemas, a quantidade de estado compartilhado, os mecanismos de compatibilidade e a abrangência das solicitações também podem contribuir.
+
+O diagnóstico do Pocket informou ainda que, nesse ambiente específico, o projeto está limitado a um único arquivo local e não oferece criação de módulos locais separados nem imports entre arquivos próprios do projeto. Essa limitação deve ser tratada como **relatada para o ambiente investigado**, não como regra universal de toda a plataforma.
+
+## Limitações práticas identificadas
+
+- Alterações pequenas e localizadas podem ser aplicadas com sucesso.
+- Alterações grandes que cruzam vários sistemas apresentam risco maior de falha antes do salvamento.
+- A concentração de muitos subsistemas em um único componente aumenta o custo de compreender e alterar o projeto.
+- Código legado, compatibilidade de saves, aliases, migrações, painéis e estado compartilhado tornam a remoção de código potencialmente arriscada.
+- A modularização física em arquivos separados não foi possível no ambiente específico examinado.
+
+## Metodologia recomendada para projetos extensos
+
+1. Investigar a região e as dependências antes de editar.
+2. Dividir solicitações grandes em microedições independentes.
+3. Aplicar uma alteração por vez.
+4. Confirmar que a nova versão foi realmente salva.
+5. Reabrir o projeto e verificar se a funcionalidade e os dados foram preservados.
+6. Testar a área alterada e verificar regressões relevantes.
+7. Registrar o que foi implementado, o que foi testado e o que permanece desconhecido.
+
+Não considerar a geração bem-sucedida como prova de que a aplicação e a execução também funcionaram.
+
+## Cuidados de manutenção
+
+Não remover indiscriminadamente comentários históricos, autotestes, relatórios, tweaks, aliases, migrações ou código aparentemente antigo. Antes de qualquer remoção, investigar referências, dependências e impacto sobre dados persistidos e versões antigas de saves.
+
+Qualquer redução de código deve ser pequena, reversível e validada. A organização lógica dentro de um arquivo pode ajudar, mas não equivale à separação física em módulos.
+
+## Conclusão
+
+No RODENT LAB, o teste mínimo foi aprovado no processo de geração, aplicação e salvamento, enquanto solicitações maiores haviam falhado repetidamente. A hipótese mais forte é um limite prático de edição associado ao tamanho e ao acoplamento do arquivo monolítico, mas a causa exclusiva não foi demonstrada.
+
+A diretriz operacional é evoluir projetos extensos por microedições verificáveis, preservando funcionalidades, estado e compatibilidade. Reavaliar a estratégia caso a plataforma passe a oferecer modularização física ou ferramentas de edição mais adequadas.
+
+**Status:** limitação prática documentada; causa exclusiva não comprovada; modularização física não disponível no ambiente específico segundo o diagnóstico recebido.

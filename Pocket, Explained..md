@@ -4117,3 +4117,201 @@ No RODENT LAB, o teste mínimo foi aprovado no processo de geração, aplicaçã
 A diretriz operacional é evoluir projetos extensos por microedições verificáveis, preservando funcionalidades, estado e compatibilidade. Reavaliar a estratégia caso a plataforma passe a oferecer modularização física ou ferramentas de edição mais adequadas.
 
 **Status:** limitação prática documentada; causa exclusiva não comprovada; modularização física não disponível no ambiente específico segundo o diagnóstico recebido.
+
+
+---
+
+# Addendum — Roadbound: estado do projeto e planejamento do simulador procedural de caminhão
+
+**Data do registro:** 19/12/2026  
+**Projeto observado:** ROADBOUND  
+**Classificação:** consolidação de estado conhecido, decisões do usuário e planejamento. Não representa implementação de código nesta atualização.
+
+## 1. Identidade e objetivo
+
+Roadbound é um simulador de caminhoneiro em primeira pessoa para Pocket. A experiência deve priorizar a sensação de conduzir um caminhão por estradas extensas, atravessando paisagens variadas, com atmosfera própria e uma camada de gestão econômica e narrativa. O mundo deve transmitir distância, escala, silêncio e passagem do tempo; não deve parecer um corredor de obstáculos ou uma sequência excessivamente decorada.
+
+O projeto atual está concentrado em um único arquivo, `gizmo.tsx`. Portanto, a evolução deve respeitar a limitação prática de edição de projetos monolíticos já registrada neste documento: investigar dependências, trabalhar em microetapas, preservar saves e validar cada alteração antes de avançar.
+
+## 2. Estado existente conhecido — não confundir com plano
+
+Segundo o estado reportado durante o desenvolvimento:
+
+- Já existem cabine/caminhão 3D em estilo pixel/voxel, painel, botões, volante, acelerador, freio e controles de direção.
+- Já existe uma base de física e uma pista reta funcional.
+- O exterior voxel procedural foi implementado em `gizmo.tsx`.
+- O mundo exterior é contínuo e determinístico, com reciclagem de trechos de aproximadamente 240 m e cinco biomas.
+- O projeto já reúne sistemas de contratos/empresas/postos, trânsito, clima, economia, narrativa, rádio e salvamento persistente.
+- Correções anteriores foram relatadas em identidade de empresa conforme o lado da via, piso de 150 m para o restante salvo, vínculo de operações ao `freteId` e proteções para cancelamento/apreensão/exceções. O diagnóstico DEV também passou a expor o contrato ativo.
+
+Esses itens são estado reportado do projeto; esta documentação não substitui uma inspeção do código atual nem afirma que todos foram revalidados nesta data.
+
+## 3. Direção de design confirmada
+
+### Estradas e condução
+
+- A estrada pode curvar, subir e descer; o caminhão, porém, não deve ser automaticamente alinhado à tangente da estrada. A direção continua sendo responsabilidade do jogador.
+- Expandir a variedade de vias, traçados, relevo e biomas, com faixas tracejadas, irregularidades e transições naturais.
+- Evitar repetição mecânica de placas, postes e objetos. Reduzir frequência e densidade, remover nomes visíveis desnecessários e posicionar sinalização em pontos estratégicos.
+- Priorizar leitura da estrada e funcionamento dos sistemas essenciais antes de acrescentar decoração ou novos subsistemas.
+
+### Cabine e controles
+
+- A cabine deve concentrar informações e comandos de forma coerente, sem poluir a visão da estrada.
+- O painel físico deve exibir informações como dinheiro, missão/frete, tempo, relógio e combustível.
+- Evitar botões flutuantes sobrepostos à tela. As configurações devem ser acessadas por um botão físico da cabine.
+- Preservar/avaliar três modos de direção: volante, pressão lateral e híbrido.
+- Faróis podem servir como sinalização para pedir passagem e interagir com veículos de emergência; a lógica exata deve ser definida e testada sem comprometer a condução.
+
+### Atmosfera e mundo
+
+- A direção visual procura uma atmosfera contemplativa e imersiva, com influência shoegaze: noites com iluminação dos faróis, trechos sem postes, florestas fechadas, chuva e asfalto molhado após a chuva, cidades percebidas à distância.
+- O mapa deve crescer com variedade de vias, biomas, morros e mudanças de relevo.
+- Céus com cores mais expressivas e condições climáticas especiais ficam como possibilidade futura, não como requisito da próxima microetapa.
+- A composição ambiental deve preservar espaços de silêncio visual. Mais objetos não significam necessariamente um mundo mais convincente.
+
+### Economia, consequências e narrativa
+
+A camada de gestão desejada inclui:
+
+- Combustível e despesas de viagem.
+- Pagamentos e recebimentos por fretes/contratos.
+- Manutenção do caminhão.
+- Danos e perdas decorrentes de colisões.
+- Possibilidade de enviar dinheiro à família.
+- Uma dimensão narrativa humana, com decisões e consequências, sem transformar a condução em uma sequência de menus.
+
+A interface deve comunicar essas informações prioritariamente por elementos integrados à cabine e ao contexto da viagem.
+
+## 4. Princípios técnicos para a evolução
+
+1. **Preservar o que já funciona.** Não reescrever cabine, física, economia, contratos ou persistência apenas para acomodar uma melhoria visual.
+2. **Separar estado comprovado de hipótese.** Toda nova capacidade deve ser marcada como implementada, testada, observada ou ainda desconhecida.
+3. **Mundo determinístico.** A geração procedural deve produzir resultados estáveis a partir da semente/posição, inclusive quando trechos são reciclados; evitar mudanças aleatórias que causem descontinuidade ao revisitar ou reconstruir regiões.
+4. **Reciclagem com continuidade.** Ao reutilizar segmentos, preservar encaixes de estrada, relevo, colisores, elementos de cenário e estado relevante. A distância de reciclagem atualmente reportada é de 240 m; não alterar esse valor sem medir o impacto.
+5. **Condução independente da geometria da estrada.** Curvas e inclinações definem a superfície e o percurso, mas não comandam automaticamente o ângulo de direção do caminhão.
+6. **Custo gráfico controlado.** Preferir geometria e materiais reutilizáveis, instanciamento quando compatível com a implementação, distância de detalhe e densidade ambiental seletiva. Não declarar ganhos de FPS sem medição no aparelho.
+7. **Ciclo de vida rigoroso.** Limpar loops, listeners, recursos gráficos e áudio no desmontar; evitar atualizações React por quadro. Usar refs e `requestAnimationFrame` para dados de simulação/renderização que mudam continuamente.
+8. **Compatibilidade de saves.** Qualquer mudança no formato persistido precisa de migração explícita, valores padrão seguros e teste com saves antigos. Não remover chaves ou campos sem rastrear suas referências.
+9. **Microedições.** Cada etapa deve ter escopo pequeno, arquivos/regiões-alvo identificados, critérios de aceitação e regressões a verificar. Uma geração bem-sucedida não prova que a alteração foi salva nem que executa corretamente.
+
+## 5. Plano incremental — ordem de trabalho sugerida
+
+A ordem abaixo é uma proposta de execução, não uma declaração de que as etapas já foram realizadas.
+
+### Etapa 0 — Auditoria de referência
+
+- Ler o `gizmo.tsx` atual antes de qualquer alteração.
+- Mapear os subsistemas e suas dependências: estrada/mundo, geração de biomas, caminhão/física, câmera, controles, colisões, tráfego, contratos, economia, clima, interface e persistência.
+- Identificar as funções de geração e reciclagem dos segmentos, a representação da estrada e o ponto em que a direção do veículo é calculada.
+- Registrar o formato atual dos saves e os testes já existentes.
+- Produzir um mapa de regiões/funções a editar; não iniciar uma refatoração ampla.
+
+**Aceitação:** diagnóstico com referências concretas ao código, dependências e riscos; nenhuma mudança funcional.
+
+### Etapa 1 — Integridade do mundo procedural
+
+- Verificar continuidade entre segmentos e ao longo da reciclagem.
+- Verificar determinismo por posição/semente.
+- Verificar alinhamento entre estrada, terreno, colisores e objetos.
+- Confirmar que o caminhão não sofre saltos ou correções de direção ao atravessar junções.
+- Medir e registrar falhas reproduzíveis antes de corrigir.
+
+**Aceitação:** segmentos consecutivos e reciclados permanecem conectados, sem lacunas, sobreposições ou mudanças inesperadas de estado.
+
+### Etapa 2 — Variedade de estradas e relevo
+
+- Introduzir curvas, aclives e declives de maneira gradual.
+- Criar variações de largura, acostamento, marcações e imperfeições.
+- Ampliar a diversidade de traçados e transições entre biomas.
+- Manter a direção do caminhão sob controle do jogador.
+
+**Aceitação:** diversidade perceptível sem comprometer dirigibilidade, colisões, continuidade ou desempenho.
+
+### Etapa 3 — Densidade e composição ambiental
+
+- Revisar frequência de placas, postes e props.
+- Remover nomes visíveis que não acrescentem informação útil.
+- Posicionar sinalização em locais de decisão ou segurança.
+- Variar a composição por bioma e preservar trechos visualmente mais vazios.
+
+**Aceitação:** cenário legível e variado, sem repetição evidente nem excesso de elementos.
+
+### Etapa 4 — Cabine e ergonomia
+
+- Consolidar informações no painel físico: frete/missão, dinheiro, horário/tempo e combustível.
+- Revisar hierarquia visual e legibilidade.
+- Validar os modos de direção (volante, pressão lateral e híbrido).
+- Garantir que menus/configurações não cubram a estrada nem criem botões sobrepostos.
+
+**Aceitação:** comandos acessíveis, informação legível e visão da estrada desobstruída.
+
+### Etapa 5 — Condução, tráfego e interação
+
+- Validar aceleração, frenagem, esterçamento, colisões e comportamento em curvas/inclinações.
+- Revisar interação com tráfego e veículos de emergência.
+- Implementar/ajustar sinalização por faróis somente com regras claras e feedback visual compreensível.
+
+**Aceitação:** resposta previsível aos comandos, colisões coerentes e nenhuma direção automática imposta pela curva da estrada.
+
+### Etapa 6 — Economia e consequências
+
+- Auditar primeiro os fluxos já existentes de contrato, pagamento e persistência.
+- Consolidar combustível, despesas, manutenção e danos.
+- Adicionar envio de dinheiro à família somente após garantir consistência entre saldo, conclusão/cancelamento de fretes e salvamento.
+- Proteger transações contra duplicação após exceções ou reabertura.
+
+**Aceitação:** operações financeiras consistentes, persistidas e sem duplicação; consequências de danos e manutenção compreensíveis.
+
+### Etapa 7 — Clima, iluminação e acabamento
+
+- Evoluir chuva, pós-chuva, reflexos e iluminação noturna em etapas separadas.
+- Testar faróis e visibilidade em trechos sem iluminação pública.
+- Medir custo gráfico em aparelhos reais antes de aumentar efeitos ou distância de visão.
+- Considerar céus especiais e efeitos mais expressivos apenas depois da estabilidade das etapas anteriores.
+
+**Aceitação:** atmosfera reforçada sem perda inaceitável de legibilidade, estabilidade ou desempenho.
+
+### Etapa 8 — Narrativa e validação de viagem completa
+
+- Integrar objetivos humanos/familiares à rotina de fretes e à economia.
+- Validar uma viagem completa: aceitar frete, abastecer, dirigir, lidar com tráfego/ocorrências, entregar, receber, pagar despesas e salvar.
+- Testar reabertura e continuidade do progresso.
+
+**Aceitação:** ciclo de viagem completo, compreensível e persistente, sem regressões nos sistemas anteriores.
+
+## 6. Matriz mínima de regressão
+
+Após cada microetapa relevante, verificar:
+
+- O gizmo abre e renderiza.
+- A cabine, painel e controles continuam presentes.
+- Aceleração, frenagem e direção continuam respondendo.
+- A estrada não apresenta lacunas entre segmentos.
+- O caminhão não é girado automaticamente para acompanhar curvas.
+- Colisões e limites da pista continuam coerentes.
+- Tráfego, contratos e empresas continuam operando.
+- Combustível, dinheiro, pagamentos e danos não são duplicados ou perdidos.
+- Save novo e save antigo continuam carregando.
+- Não há loops/listeners/recursos deixados ativos após desmontagem.
+- Desempenho foi medido no aparelho quando a etapa altera carga gráfica; sem medição, registrar como UNKNOWN.
+
+## 7. Riscos e pontos ainda não comprovados
+
+- O projeto está concentrado em um único `gizmo.tsx`; modularização física em arquivos separados foi relatada como indisponível no ambiente específico.
+- Os testes anteriores de Roadbound foram descritos como estáticos/construção, sem validação em aparelho físico; portanto, não há ganho de FPS comprovado.
+- Permanecem riscos reportados a investigar: atomicidade da conclusão de fretes após exceções, identidade virtual após reabrir, colisão centrada no caminhão (com possibilidade de a traseira tocar antes do esperado) e travamentos dependentes de GPU/driver.
+- A implementação e a qualidade de curvas, aclives, declives, clima, densidade ambiental e novos elementos devem ser verificadas no código e no dispositivo; não presumir que o planejamento já esteja implementado.
+- Não foi estabelecido nesta documentação um orçamento numérico de FPS, polígonos, objetos ou memória. Esses limites exigem medição.
+
+## 8. Regra de trabalho para próximas conversas e agentes
+
+Antes de editar Roadbound, fornecer o estado atual, o objetivo único da microetapa, a região/função permitida, o que não pode mudar, os critérios de aceitação e a matriz de regressão aplicável. Não pedir uma reescrita global do arquivo. Ao concluir, registrar separadamente:
+
+- **Alterado:** o que efetivamente mudou.
+- **Verificado:** o que foi testado e em qual ambiente.
+- **Não verificado:** o que depende de teste no Pocket ou em aparelho.
+- **Riscos restantes:** o que precisa de investigação.
+- **Próxima microetapa:** uma única ação pequena e independente.
+
+**Status deste addendum:** planejamento consolidado e registrado; nenhuma alteração no código do Roadbound foi realizada por esta atualização documental.

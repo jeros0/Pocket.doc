@@ -8,9 +8,9 @@ Transformar pesquisas, experiências e conversas em conhecimento operacional que
 
 ## Organização
 
-- `procedural-generation.md` — geração procedural, coerência de conteúdo e escalabilidade.
+- `procedural-generation.md` — fundamentos de geração procedural, coerência de conteúdo e escalabilidade.
 - `performance-optimization.md` — princípios gerais de otimização e diagnóstico.
-- Novos temas serão adicionados conforme forem estudados.
+- `case-study-no-mans-sky.md` — estudo de caso sobre geração contínua, voxels, regiões, LOD e pipeline de mundo.
 
 ## Padrão de documentação
 

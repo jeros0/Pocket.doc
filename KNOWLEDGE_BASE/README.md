@@ -1,0 +1,35 @@
+# Knowledge Base — Game Development
+
+Biblioteca independente de engine e plataforma para técnicas, princípios, algoritmos e estudos reutilizáveis no desenvolvimento de jogos.
+
+## Objetivo
+
+Transformar pesquisas, experiências e conversas em conhecimento operacional que uma IA ou desenvolvedor consiga consultar e aplicar na prática — não apenas em resumos superficiais.
+
+## Organização
+
+- `procedural-generation.md` — geração procedural, coerência de conteúdo e escalabilidade.
+- `performance-optimization.md` — princípios gerais de otimização e diagnóstico.
+- Novos temas serão adicionados conforme forem estudados.
+
+## Padrão de documentação
+
+Cada técnica deve registrar, quando aplicável:
+
+1. **O que é** — definição precisa.
+2. **Problema que resolve** — quando usar.
+3. **Como funciona** — mecanismo e etapas.
+4. **Implementação** — pseudocódigo ou exemplo.
+5. **Parâmetros e trade-offs** — custo, qualidade e limitações.
+6. **Combinações** — técnicas que funcionam bem em conjunto.
+7. **Armadilhas** — erros comuns e falsas simplificações.
+8. **Aplicabilidade** — engine/plataforma e requisitos.
+9. **Estado da evidência** — validado, princípio consolidado, hipótese ou pendente de teste.
+
+## Regra editorial
+
+Não tratar toda afirmação encontrada em conversa, vídeo ou pesquisa como verdade estabelecida. Separar conhecimento consolidado, heurísticas, afirmações dependentes de implementação e pontos que exigem teste. Preservar o conhecimento geral mesmo quando uma plataforma específica não oferece suporte direto.
+
+## Relação com Pocket
+
+A documentação geral fica aqui. Adaptações, compatibilidade, limitações e experimentos específicos do Pocket ficam em `POCKET_KNOWLEDGE/`, sem misturar as duas camadas.

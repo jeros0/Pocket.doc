@@ -12,6 +12,7 @@ Transformar pesquisas, experiências e conversas em conhecimento operacional que
 - `procedural-noise.md` — Value/Gradient Noise, Simplex, fBm, Domain Warping e Voronoi/Worley.
 - `performance-optimization.md` — princípios gerais de otimização e diagnóstico.
 - `case-study-no-mans-sky.md` — estudo de caso sobre geração contínua, voxels, regiões, LOD e pipeline de mundo.
+- `chunks-world-streaming-and-crowds.md` — chunks, streaming de mundo, persistência, emendas, LOD de simulação, flow fields e hordas.
 
 ## Padrão de documentação
 

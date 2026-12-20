@@ -2,6 +2,10 @@
 
 Esta área registra como aplicar (ou adaptar) conhecimentos gerais ao ambiente Pocket.
 
+## Documentos principais
+
+- [WORLD_MASTER_PLAN.md](WORLD_MASTER_PLAN.md) — planejamento mestre do mundo procedural: regiões, camadas transversais, prioridades, checklist global e protocolo de desenvolvimento.
+
 ## Regra de separação
 
 - A teoria e as técnicas independentes ficam em `KNOWLEDGE_BASE/`.

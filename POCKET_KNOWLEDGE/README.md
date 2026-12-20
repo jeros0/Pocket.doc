@@ -1,0 +1,31 @@
+# Pocket Knowledge — Implementação específica
+
+Esta área registra como aplicar (ou adaptar) conhecimentos gerais ao ambiente Pocket.
+
+## Regra de separação
+
+- A teoria e as técnicas independentes ficam em `KNOWLEDGE_BASE/`.
+- Aqui ficam compatibilidade, arquitetura, APIs, limitações observadas, testes reproduzíveis e soluções específicas do Pocket.
+- Uma técnica não deve ser marcada como suportada apenas porque existe em Unity, Unreal, Three.js ou outra engine.
+
+## Modelo de evidência
+
+Cada recurso deve receber um estado explícito:
+
+- **VERIFIED** — observado/testado diretamente no Pocket, com contexto suficiente.
+- **REPORTED** — relatado em documentação ou experiência, ainda sem reprodução independente.
+- **UNKNOWN** — suporte ou comportamento não confirmado.
+- **UNSUPPORTED** — confirmado como indisponível no ambiente documentado.
+- **WORKAROUND** — alternativa prática para uma limitação.
+
+Registre versão, arquivo/área afetada, teste, resultado e limitações. Diferencie observação de hipótese sobre a causa.
+
+## Temas iniciais
+
+- Procedural generation on Pocket
+- Pocket performance and mobile constraints
+- Graphics/rendering compatibility
+- Runtime and project architecture
+- Implementation experiments
+
+O documento principal `Pocket, Explained..md` permanece separado; esta pasta deve conter guias operacionais especializados e atualizáveis.

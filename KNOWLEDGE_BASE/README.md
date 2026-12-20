@@ -9,6 +9,7 @@ Transformar pesquisas, experiências e conversas em conhecimento operacional que
 ## Organização
 
 - `procedural-generation.md` — fundamentos de geração procedural, coerência de conteúdo e escalabilidade.
+- `procedural-noise.md` — Value/Gradient Noise, Simplex, fBm, Domain Warping e Voronoi/Worley.
 - `performance-optimization.md` — princípios gerais de otimização e diagnóstico.
 - `case-study-no-mans-sky.md` — estudo de caso sobre geração contínua, voxels, regiões, LOD e pipeline de mundo.
 

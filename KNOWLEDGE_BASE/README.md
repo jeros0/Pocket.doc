@@ -13,6 +13,7 @@ Transformar pesquisas, experiências e conversas em conhecimento operacional que
 - `performance-optimization.md` — princípios gerais de otimização e diagnóstico.
 - `case-study-no-mans-sky.md` — estudo de caso sobre geração contínua, voxels, regiões, LOD e pipeline de mundo.
 - `chunks-world-streaming-and-crowds.md` — chunks, streaming de mundo, persistência, emendas, LOD de simulação, flow fields e hordas.
+- `flow-fields-and-chunk-boundaries.md` — flow fields em profundidade, cost/integration/direction fields, segurança de navegação, bordas de chunks, determinismo, rios e validação procedural.
 
 ## Padrão de documentação
 

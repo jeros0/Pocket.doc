@@ -1,6 +1,6 @@
 # MIRROR — Conceito de jogo (provisório)
 
-**Status:** ideia em exploração; documentação conceitual בלבד.  
+**Status:** ideia em exploração; documentação exclusivamente conceitual.  
 **Título:** MIRROR (provisório, não aprovado como título final).  
 **Projeto:** jogo independente, separado de THE HUMAN FREQUENCY.  
 **Escopo atual:** registrar visão, mecânicas possíveis e perguntas de design. Nenhuma implementação autorizada.

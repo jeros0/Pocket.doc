@@ -4,7 +4,8 @@ Esta área registra como aplicar (ou adaptar) conhecimentos gerais ao ambiente P
 
 ## Documentos principais
 
-- [WORLD_MASTER_PLAN.md](WORLD_MASTER_PLAN.md) — planejamento mestre do mundo procedural: regiões, camadas transversais, prioridades, checklist global e protocolo de desenvolvimento.\n- [POCKET_ENGINEERING_AND_CREATION_GUIDE.md](POCKET_ENGINEERING_AND_CREATION_GUIDE.md) — guia/skill de estudo e criação: referências oficiais e independentes, classificação de evidências, workflow, compatibilidade, performance mobile, prompts reutilizáveis e recomendações para THE HUMAN FREQUENCY.
+- [WORLD_MASTER_PLAN.md](WORLD_MASTER_PLAN.md) — planejamento mestre do mundo procedural: regiões, camadas transversais, prioridades, checklist global e protocolo de desenvolvimento.
+- [POCKET_ENGINEERING_AND_CREATION_GUIDE.md](POCKET_ENGINEERING_AND_CREATION_GUIDE.md) — guia/skill de estudo e criação: referências oficiais e independentes, classificação de evidências, workflow, compatibilidade, performance mobile, prompts reutilizáveis e recomendações para THE HUMAN FREQUENCY.
 
 ## Regra de separação
 

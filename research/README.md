@@ -12,6 +12,7 @@ It is also separate from ACP documentation. Do not merge or modify ACP material 
 
 - [Procedural Generation](PROCEDURAL_GENERATION.md) — methods for generating coherent, varied, controllable worlds and assets.
 - [Performance Engineering](PERFORMANCE_ENGINEERING.md) — rendering, simulation, memory, streaming, mobile constraints and profiling.
+- [Asset Pipelines & Character Animation](ASSET_PIPELINES_AND_CHARACTER_ANIMATION.md) — model/texture/rig/animation formats, atlases, LOD, extraction/decompilation distinctions, legal provenance and performance lessons.
 - [Case Studies & Research Sources](CASE_STUDIES.md) — documented lessons from games, academic research and engine/platform guidance.
 
 ## Evidence labels
